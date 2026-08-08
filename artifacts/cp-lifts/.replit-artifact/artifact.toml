@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "CP Lifts"
+version = "1.0.0"
+id = "artifacts/cp-lifts"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20455
+
+[services.development]
+run = "pnpm --filter @workspace/cp-lifts run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/cp-lifts", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/cp-lifts/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20455"
+BASE_PATH = "/"
